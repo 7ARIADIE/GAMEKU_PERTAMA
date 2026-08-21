@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOCKKEY</title> 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lovers+Quarrel&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<style>
+		body, body * { font-family: 'Orbitron', sans-serif; }
+	</style>
+	<div class="footer-note">MADE WITH LOVEE BY DAVA </div>
+	<audio id="backgroundMusic" autoplay loop preload="auto" src="backsound.mp3"></audio>
+	<audio id="placeSound" preload="auto" src="place-block.mp3"></audio>
+	<audio id="clearSound" preload="auto" src="clear-lines.mp3"></audio>
+	<div id="lobby" class="lobby">
+		<div class="lobby-content">
+			<p class="lobby-author">by Daffa</p>
+			<p class="lobby-subtitle">Siap untuk menyusun balok?</p>
+			<button id="startLobbyBtn" class="lobby-start-button" type="button">Mulai Bermain</button>
+		</div>
+	</div>
+	<div class="wrapper">
+		<h1>BLOCKKEY</h1>
+		<div class="top-controls">
+			<button id="restartGameBtn" class="restart-game-button" type="button" aria-label="Mulai ulang permainan">↻</button>
+			<button id="settingsBtn" class="settings-button" type="button" aria-label="Buka pengaturan">⚙</button>
+		</div>
+
+		<div id="settingsPanel" class="settings-panel hidden" aria-label="Pengaturan game">
+			<div class="settings-header">
+				<h2>Pengaturan</h2>
+				<button id="closeSettingsBtn" class="close-settings" type="button" aria-label="Tutup pengaturan">×</button>
+			</div>
+			<button id="musicBtn" class="music-button settings-music-button" type="button" aria-label="Matikan musik">Musik: Nyala</button>
+			<label class="setting-row" for="musicToggle">
+				<span>Musik</span>
+				<input id="musicToggle" type="checkbox" checked>
+			</label>
+			<label class="setting-row" for="volumeControl">
+				<span>Volume</span>
+				<input id="volumeControl" type="range" min="0" max="1" step="0.05" value="0.8">
+			</label>
+			<label class="setting-row" for="difficultySelect">
+				<span>Kesulitan</span>
+				<select id="difficultySelect">
+					<option value="easy">Easy</option>
+					<option value="normal" selected>Normal</option>
+					<option value="hard">Hard</option>
+				</select>
+			</label>
+			<button id="applyDifficultyBtn" class="reset-button" type="button">Terapkan kesulitan</button>
+			<button id="resetHighscoreBtn" class="reset-button" type="button">Reset skor terbaik</button>
+		</div>
+
+		<div class="scoreboard">
+			<div>Skor: <span id="score">0</span></div>
+			<div>Terbaik: <span id="highscore">0</span></div>
+			<div id="scoreExplosion" class="score-explosion" aria-hidden="true"></div>
+		</div>
+
+		<!-- Papan/grid utama, isinya akan dibuat otomatis oleh JavaScript -->
+		<div id="board"></div>
+
+		<!-- Tempat 3 balok pilihan muncul -->
+		<div id="pieceTray"></div>
+
+		<div id="overlay" class="overlay hidden">
+			<div class="overlay-content">
+				<h2>Game Over</h2>
+				<p id="finalScore">Skor kamu: 0</p>
+				<button id="restartBtn">Main Lagi</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
